@@ -4,7 +4,7 @@ import type { SkillGroup } from "@/lib/types";
 export const skillGroups: SkillGroup[] = [
   {
     category: "Game development",
-    skills: ["Unity 6", "Gameplay programming", "Unity Input System", "ProBuilder", "ShaderLab", "Object pooling"],
+    skills: ["Unity 6", "Gameplay programming", "Unity Input System", "ProBuilder", "Object pooling"],
   },
   {
     category: "XR & spatial computing",

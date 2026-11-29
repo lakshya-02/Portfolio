@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Deep navy-black ground, white/slate text, one warm orange accent. */
+  /* Deep navy-black ground, white/slate text, orange navigation and blue emphasis. */
   --color-void: #060913;
   --color-line: #1f2838;
   --color-ink: #eef1f7;
   --color-ink-soft: #c3cbd9;
   --color-ink-muted: #94a0b4;
   --color-accent: #ff8a3d;
-  --color-accent-soft: #ffb27a;
+  --color-highlight: #4c80df;
+  --color-github: #56d364;
+  --color-github-soft: #aff5b4;
 
   /* SF Pro / SF Mono on Apple devices, Inter / JetBrains Mono elsewhere. */
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), system-ui, sans-serif;
@@ -23,5 +25,5 @@
 
 ::selection {
   background: #ff8a3d;
-  color: #060913;
+  color: #030e33;
 }

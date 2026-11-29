@@ -197,7 +197,7 @@ const portfolioRaw = {
   ],
 };
 
-test("builds portfolio with public metadata, top 4 public languages, and private names only", () => {
+test("builds portfolio with public metadata, ranked public languages, and private names only", () => {
   const portfolio = toGitHubPortfolio(portfolioRaw);
 
   assert.equal(portfolio.publicRepositories.length, 2);
@@ -227,12 +227,13 @@ test("builds portfolio with public metadata, top 4 public languages, and private
   assert.equal(JSON.stringify(portfolio).includes("SECRET_"), false);
 
   // Total public bytes: C# 500, TypeScript 300, CSS 100, ShaderLab 50, Shell 50, Python 25 => 1025
-  assert.equal(portfolio.languages.length, 4);
   assert.deepEqual(portfolio.languages, [
     { name: "C#", bytes: 500, percentage: 48.8 },
     { name: "TypeScript", bytes: 300, percentage: 29.3 },
     { name: "CSS", bytes: 100, percentage: 9.8 },
     { name: "ShaderLab", bytes: 50, percentage: 4.9 },
+    { name: "Shell", bytes: 50, percentage: 4.9 },
+    { name: "Python", bytes: 25, percentage: 2.4 },
   ]);
 });
 

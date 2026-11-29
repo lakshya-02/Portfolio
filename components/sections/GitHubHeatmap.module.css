@@ -6,14 +6,15 @@
 .weekdays span:nth-child(1) { grid-row: 3; }
 .weekdays span:nth-child(2) { grid-row: 5; }
 .weekdays span:nth-child(3) { grid-row: 7; }
-.cell { text-align: center; color: #2c3548; cursor: default; }
-.cell[data-level="1"] { color: #7a4a2a; }
-.cell[data-level="2"] { color: #b8602a; }
-.cell[data-level="3"] { color: #ff8a3d; }
-.cell[data-level="4"] { color: #ffc08f; }
+.cell { text-align: center; cursor: default; }
+.figure [data-level="0"] { color: #2c3548; }
+.figure [data-level="1"] { color: #146c36; }
+.figure [data-level="2"] { color: #2ea043; }
+.figure [data-level="3"] { color: var(--color-github); }
+.figure [data-level="4"] { color: var(--color-github-soft); }
 .caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; color: var(--color-ink-muted); font-size: .68rem; line-height: 1.6; }
 .legend { white-space: nowrap; }
-.legend span { margin: 0 .4em; }
+.legendScale { margin: 0 .4em; }
 .details { margin-top: .75rem; color: var(--color-ink-muted); font-size: .7rem; }
 .details summary { cursor: pointer; width: fit-content; }
 .details summary:focus-visible, .tableScroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }

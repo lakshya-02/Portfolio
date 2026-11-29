@@ -239,8 +239,7 @@ export function toGitHubPortfolio(raw: unknown): GitHubPortfolio {
       bytes,
       percentage: totalLanguageBytes > 0 ? Math.round((bytes / totalLanguageBytes) * 1000) / 10 : 0,
     }))
-    .sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name))
-    .slice(0, 4);
+    .sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name));
 
   return {
     publicRepositories,

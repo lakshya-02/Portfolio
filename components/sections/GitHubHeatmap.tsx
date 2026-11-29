@@ -37,7 +37,9 @@ export function GitHubHeatmap({ days, total }: { days: GitHubView["days"]; total
       <figcaption className={styles.caption}>
         <span>{total.toLocaleString("en")} contributions in the past year</span>
         <span className={styles.legend} aria-label="Intensity: none, 1, 2–3, 4–7, 8 or more contributions">
-          less <span aria-hidden="true">. ░ ▒ ▓ █</span> more
+          less <span className={styles.legendScale} aria-hidden="true">
+            {glyphs.map((glyph, level) => <span key={glyph} data-level={level}>{glyph}{" "}</span>)}
+          </span> more
         </span>
       </figcaption>
       <details className={styles.details}>

@@ -1,16 +1,24 @@
 import Link from "next/link";
+import { Send_Flowers } from "next/font/google";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { GitHubHeatmap } from "@/components/sections/GitHubHeatmap";
 import { TechLogos } from "@/components/sections/TechLogos";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { experienceItems } from "@/data/experience";
-import { getFeaturedProjects, projects } from "@/data/projects";
+import { getFeaturedProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { skillGroups } from "@/data/skills";
 import { getGitHubActivity, getGitHubPortfolio } from "@/lib/github";
 import styles from "./home.module.css";
 
 export const revalidate = 300;
+
+const signature = Send_Flowers({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-signature",
+});
 
 export default async function HomePage() {
   const [github, portfolio] = await Promise.all([getGitHubActivity(), getGitHubPortfolio()]);
@@ -22,7 +30,7 @@ export default async function HomePage() {
     <div className={styles.home}>
       <div className={styles.inner}>
         <section className={styles.hero} aria-labelledby="home-title">
-          <h1 id="home-title">{siteConfig.name}<span aria-hidden="true">_</span></h1>
+          <h1 id="home-title" className={signature.variable}>{siteConfig.name}</h1>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
           <p className={styles.role}>{siteConfig.role} · SRM University-AP</p>
           <nav className={styles.quickLinks} aria-label="Homepage sections">
@@ -31,7 +39,7 @@ export default async function HomePage() {
             <a href="#education">[ education ]</a>
             <a href="#work">[ work ]</a>
             <a href="#skills">[ tech stack ]</a>
-            <a href="#activity">[ github ]</a>
+            <a href="#activity" className={styles.githubLink}>[ github ]</a>
             <a href="#contact">[ contact ]</a>
           </nav>
         </section>
@@ -75,7 +83,7 @@ export default async function HomePage() {
         </section>
 
         <section id="work" className={styles.section} aria-labelledby="work-title">
-          <h2 id="work-title" className={styles.big}>Selected work<span className={styles.count}>{featured.length} of {projects.length}</span></h2>
+          <h2 id="work-title" className={styles.big}>Selected work</h2>
           <p className={styles.sectionNote}>Mixed reality, games and the tools I wrote along the way.</p>
           <ProjectList projects={featured} showCategory />
           <Link className={styles.more} href="/projects">[ all projects → ]</Link>
@@ -97,7 +105,7 @@ export default async function HomePage() {
           </dl>
         </section>
 
-        <section id="activity" className={styles.section} aria-labelledby="activity-title">
+        <section id="activity" className={`${styles.section} ${styles.github}`} aria-labelledby="activity-title">
           <div className={styles.sectionHeader}>
             <h2 id="activity-title">[ github ]</h2>
             <a href="https://github.com/lakshya-02">@lakshya-02 ↗</a>
@@ -113,12 +121,7 @@ export default async function HomePage() {
               </div>
             </>
           ) : <p className={styles.sectionNote}>GitHub activity can&apos;t load right now. <a href="https://github.com/lakshya-02">See my profile ↗</a></p>}
-          {portfolio && portfolio.languages.length > 0 && (
-            <>
-              <h3 className={styles.subhead}>Most used languages</h3>
-              <TechLogos languages={portfolio.languages} />
-            </>
-          )}
+          {portfolio && <TechLogos languages={portfolio.languages} />}
           {github && (
             <p className={styles.freshness}>
               Updated {github.fetchedAt.slice(0, 10)}. Commit counts cover repositories I own. Language shares reflect public code, excluding forks.

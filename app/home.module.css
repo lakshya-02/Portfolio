@@ -2,7 +2,6 @@
 .home { color: var(--color-ink-soft); font-family: var(--font-mono); font-size: .8125rem; line-height: 1.8; }
 .inner { width: min(100% - 3rem, 44rem); margin: 0 auto; padding-bottom: 3rem; }
 .home a { text-underline-offset: .3em; }
-.home a:hover { color: var(--color-accent-soft); }
 .home :is(a, summary, input, textarea, button):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
 
 .about p, .sectionNote, .project p, .experience li, .education p, .pageHeader p, .detailBody p {
@@ -15,9 +14,14 @@
 /* hero */
 .hero { padding: 4rem 0 3.5rem; text-align: center; }
 .eyebrow { color: var(--color-ink-muted); font-size: .72rem; letter-spacing: .12em; }
-.hero h1, .pageHeader h1 { margin: .5rem 0; color: var(--color-accent); font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
-.hero h1 { font-size: clamp(2.5rem, 1.25rem + 5vw, 4.75rem); }
-.hero h1 span { color: var(--color-accent); font-family: var(--font-mono); font-weight: 400; }
+.hero h1 { display: inline-block; margin: .5rem 0; color: var(--color-highlight); font-family: var(--font-signature), cursive; font-size: clamp(3rem, 1.5rem + 6vw, 5.5rem); font-weight: 400; line-height: 1.18; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: write-name 1s ease-out; }
+}
+@keyframes write-name {
+  from { clip-path: inset(-.2em calc(100% + .2em) -.2em -.2em); }
+  to { clip-path: inset(-.2em -.2em); }
+}
 .tagline { margin: 1rem auto 0; max-width: 34rem; color: var(--color-ink-soft); font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; }
 .role { margin-top: .75rem; color: var(--color-ink-muted); font-size: .75rem; }
 .quickLinks, .socialLinks { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; }
@@ -27,13 +31,14 @@
 /* about */
 .about p { color: var(--color-ink-soft); }
 .about p + p { margin-top: 1rem; }
-.about strong { color: var(--color-ink); font-weight: 600; }
-.about a { text-decoration: underline; }
+.about strong { color: var(--color-highlight); font-weight: 600; }
+.about a { color: var(--color-highlight); text-decoration: underline; }
+.about a:hover { text-decoration-thickness: 2px; }
 
 /* sections */
 .section { padding-top: 3.75rem; scroll-margin-top: 2rem; }
 .section h2 { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 1rem; color: var(--color-accent); font-size: .95rem; font-weight: 500; }
-.section h2.big { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 2vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; color: var(--color-ink); }
+.section h2.big { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 2vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; }
 .count { color: var(--color-ink-muted); font-size: .68rem; font-weight: 400; }
 .sectionNote { margin-bottom: 1.4rem; color: var(--color-ink-muted); }
 .sectionHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
@@ -43,9 +48,8 @@
 /* projects */
 .project { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; border-bottom: 1px solid var(--color-line); padding: 1.2rem 0; }
 .project:first-child { border-top: 1px solid var(--color-line); }
-.project h3 { color: var(--color-ink); font-size: .85rem; font-weight: 500; }
+.project h3 { color: var(--color-highlight); font-size: .85rem; font-weight: 500; }
 .project h3 span { color: var(--color-ink-muted); }
-.project:hover h3 { color: var(--color-accent-soft); }
 .project p { margin: .35rem 0 .5rem; color: var(--color-ink-muted); }
 .year, .tags { color: var(--color-ink-muted); font-size: .66rem; }
 .tags { display: block; }
@@ -54,7 +58,7 @@
 /* tech stack: text only, 1 column narrow, 2 medium, 3 wide */
 .toolkit { display: grid; grid-template-columns: 1fr; gap: 1.75rem 1.25rem; }
 .toolkit > div { min-width: 0; border-top: 1px solid var(--color-line); padding-top: .7rem; }
-.toolkit dt { color: var(--color-ink); font-weight: 500; line-height: 1.5; }
+.toolkit dt { color: var(--color-highlight); font-weight: 500; line-height: 1.5; }
 .toolkit dd { margin: .5rem 0 0; font-family: var(--font-sans); font-size: .9rem; line-height: 1.6; }
 .toolkit li { overflow-wrap: anywhere; }
 .toolkit li + li { margin-top: .2rem; }
@@ -67,7 +71,6 @@
 .logoArt { display: grid; place-items: center; height: 100px; color: var(--color-accent); }
 /* every logo is 28 rows, so one size gives them all the same height */
 .asciiLogo { margin: 0; font-family: var(--font-mono); font-size: 3.5px; line-height: 1; letter-spacing: 0; white-space: pre; }
-.logoText { display: grid; place-items: center; height: 100px; color: var(--color-accent); font-size: 1.1rem; }
 .logos figcaption { color: var(--color-ink-soft); font-size: .75rem; text-align: center; }
 .logos figcaption small { display: block; color: var(--color-ink-muted); font-size: .7rem; }
 
@@ -76,7 +79,7 @@
 .experience details:first-child { border-top: 1px solid var(--color-line); }
 .experience summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; cursor: pointer; list-style: none; }
 .experience summary::-webkit-details-marker { display: none; }
-.experience summary strong { color: var(--color-ink); font-weight: 400; }
+.experience summary strong { color: var(--color-highlight); font-weight: 400; }
 .experience summary strong::before { content: "+ "; color: var(--color-accent); }
 .experience details[open] summary strong::before { content: "- "; }
 .organization { display: block; margin-top: .25rem; color: var(--color-ink-muted); font-size: .7rem; }
@@ -84,31 +87,31 @@
 .experience ul { padding-left: 1.5rem; margin: .9rem 0 0; list-style: disc; }
 .experience li + li { margin-top: .3rem; }
 .kind { color: var(--color-accent); }
-.education h3 { color: var(--color-ink); font-weight: 500; }
+.education h3 { color: var(--color-highlight); font-weight: 500; }
 .education p { margin-top: .2rem; color: var(--color-ink-muted); }
 
 /* activity */
+.github, .quickLinks .githubLink { --color-accent: var(--color-github); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-.stats strong { display: block; color: var(--color-ink); font-size: 1.2rem; font-weight: 400; }
+.stats strong { display: block; color: var(--color-github); font-size: 1.2rem; font-weight: 400; }
 .stats span { display: block; color: var(--color-ink-muted); font-size: .72rem; }
 .message summary { width: fit-content; cursor: pointer; color: var(--color-accent); font-size: .72rem; }
 .freshness { margin-top: 1.5rem; color: var(--color-ink-muted); font-size: .72rem; }
 .subhead { margin: 0 0 1rem; color: var(--color-ink-soft); font-size: .8rem; font-weight: 500; }
 
 /* contact */
-.contactIntro { color: var(--color-ink); margin-bottom: .6rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.contactIntro { color: var(--color-highlight); margin-bottom: .6rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
 .socialLinks { font-size: .72rem; }
 .message { margin-top: 1.5rem; }
 .message form { margin-top: 1.5rem; }
 .message :is(input, textarea) { border-radius: 0; font-family: var(--font-sans); font-size: max(1rem, 1em); }
 .message :is(input, textarea):focus { border-color: var(--color-accent); }
 .message button { border: 1px solid var(--color-accent); border-radius: 0; background: transparent; color: var(--color-accent); font-family: var(--font-mono); font-size: .78rem; box-shadow: none; }
-.message button:hover { background: #1a1410; }
 
 /* inner pages: projects, project detail, 404 */
 .page { padding-top: 2rem; }
 .pageHeader { padding: 2.5rem 0 1.5rem; }
-.pageHeader h1 { font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem); }
+.pageHeader h1 { margin: .5rem 0; color: var(--color-highlight); font-family: var(--font-display); font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
 .pageHeader .eyebrow { font-family: var(--font-mono); font-size: .68rem; color: var(--color-ink-muted); }
 .pageHeader p:not(.eyebrow) { max-width: 34rem; color: var(--color-ink-muted); }
 .detailBody { display: grid; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--color-line); }
