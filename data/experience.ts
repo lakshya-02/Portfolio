@@ -4,7 +4,7 @@ export const experienceItems: ExperienceItem[] = [
   {
     role: "Software Engineer Intern",
     org: "Proto Corp Pvt. Ltd., Visakhapatnam (remote)",
-    period: "Jun to Aug 2026",
+    period: "Jun 2026 to Aug 2026",
     kind: "work",
     bullets: [
       "Built mixed reality apps for Meta Quest.",
@@ -15,7 +15,7 @@ export const experienceItems: ExperienceItem[] = [
   {
     role: "Research Intern, Education in XR",
     org: "SRM University-AP, Amaravati (remote)",
-    period: "Jun to Aug 2026",
+    period: "Jun 2026 to Aug 2026",
     kind: "work",
     bullets: [
       "Built a gamified VR app in Unity for Meta Quest that teaches data structures and algorithms.",
