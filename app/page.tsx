@@ -39,7 +39,7 @@ export default async function HomePage() {
         <section id="about" className={styles.about} aria-labelledby="about-title">
           <h2 id="about-title" className="sr-only">About</h2>
           <p>I&apos;m <strong>Lakshya</strong>. I have built mixed reality apps and games in <strong>Unity</strong>, mostly for Meta Quest.</p>
-          <p>Currently studying Computer Science at <strong>SRM University-AP</strong> and leading the Pausch Division at <a href="https://www.nexttechlabap.in/">Next Tech Lab</a>AP, A QS-awarded student-run lab.</p>
+          <p>Currently studying Computer Science at <strong>SRM University-AP</strong> and leading the Pausch Division at <a href="https://www.nexttechlabap.in/">Next Tech Lab</a> AP, A QS-awarded student-run lab.</p>
         </section>
 
         <section id="experience" className={styles.section} aria-labelledby="experience-title">
