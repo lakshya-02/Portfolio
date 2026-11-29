@@ -3,7 +3,7 @@ import type { SiteConfig } from "@/lib/types";
 export const siteConfig: SiteConfig = {
   name: "Lakshya Singh",
   role: "XR & Game Developer",
-  tagline: "I build mixed reality apps and games in Unity, mostly for Meta Quest.",
+  tagline: "I build Extended Reality applications and games.",
   skipToContent: "Skip to content",
   navLinks: [
     { label: "home", href: "/" },
@@ -21,7 +21,7 @@ export const siteConfig: SiteConfig = {
     source: "source",
   },
   contact: {
-    body: "I'm looking for internships, research positions and XR engineering roles.",
+    body: "I'm looking for internships, research positions and Collaboration opportunities.",
     fields: {
       name: "Name",
       email: "Email",

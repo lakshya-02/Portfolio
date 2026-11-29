@@ -38,8 +38,8 @@ export default async function HomePage() {
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
           <h2 id="about-title" className="sr-only">About</h2>
-          <p>I&apos;m <strong>Lakshya</strong>. I build mixed reality apps and games in <strong>Unity</strong>, mostly for Meta Quest, where the room you&apos;re standing in becomes part of the interface.</p>
-          <p>I study Computer Science at <strong>SRM University-AP</strong> and lead the Pausch Division at <a href="https://www.nexttechlabap.in/">Next Tech Lab</a>, a QS-awarded student-run lab. I also serve on its board, the Syndicate.</p>
+          <p>I&apos;m <strong>Lakshya</strong>. I have built mixed reality apps and games in <strong>Unity</strong>, mostly for Meta Quest.</p>
+          <p>Currently studying Computer Science at <strong>SRM University-AP</strong> and leading the Pausch Division at <a href="https://www.nexttechlabap.in/">Next Tech Lab</a>AP, A QS-awarded student-run lab.</p>
         </section>
 
         <section id="experience" className={styles.section} aria-labelledby="experience-title">
